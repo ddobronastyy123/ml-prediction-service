@@ -41,6 +41,19 @@
         owner: student
         mode: '0600'
 
+    - name: Copy monitoring configs
+      copy:
+        src: "../monitoring/{{ item }}"
+        dest: "/home/student/ml-prediction-service/monitoring/{{ item }}"
+        owner: student
+        mode: "0644"
+      loop:
+        - prometheus.yml
+        - alerts.yml
+        - alertmanager.yml
+        - grafana-dashboard.json
+      become_user: student
+
     - name: Start ML service via docker-compose
       command: docker-compose -f docker/docker-compose.yml up -d --build
       args:
