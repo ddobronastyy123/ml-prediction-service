@@ -55,7 +55,19 @@
       become_user: student
 
     - name: Start ML service via docker-compose
-      command: docker-compose -f docker/docker-compose.yml up -d --build
+      command: docker-compose -f docker/docker-compose.yml up -d prediction-service logger-service
+      args:
+        chdir: /home/student/ml-prediction-service
+      become_user: student
+
+    - name: Pull latest images and restart stack
+      command: docker-compose -f docker/docker-compose.yml pull prediction-service logger-service
+      args:
+        chdir: /home/student/ml-prediction-service
+      become_user: student
+
+    - name: Restart docker-compose stack
+      command: docker-compose -f docker/docker-compose.yml up -d prediction-service logger-service
       args:
         chdir: /home/student/ml-prediction-service
       become_user: student
